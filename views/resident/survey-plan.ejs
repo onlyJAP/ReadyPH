@@ -1,0 +1,36 @@
+<%- include('../partials/head', { title: 'Emergency Plan' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'survey' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>Household Assessment</h1><div class="topbar-sub">Step 2 of 3 — Emergency Plan</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="card" style="max-width:560px">
+      <h2>Emergency Plan</h2>
+      <form method="POST" action="/resident/survey/plan">
+        <label>Does your household have an emergency plan?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="has_emergency_plan" value="Yes" <%= assessment.has_emergency_plan === 'Yes' ? 'checked' : '' %> required /> Yes</label>
+          <label><input type="radio" name="has_emergency_plan" value="No" <%= assessment.has_emergency_plan === 'No' ? 'checked' : '' %> /> No</label>
+        </div>
+
+        <label for="evacuation_location">Where will your family go in case of evacuation?</label>
+        <input type="text" id="evacuation_location" name="evacuation_location" value="<%= assessment.evacuation_location || '' %>" />
+
+        <label for="meeting_place">Do you have a family meeting place?</label>
+        <input type="text" id="meeting_place" name="meeting_place" placeholder="Describe the meeting place" value="<%= assessment.meeting_place || '' %>" />
+
+        <label for="emergency_contact">Emergency Contact Number</label>
+        <input type="text" id="emergency_contact" name="emergency_contact" value="<%= assessment.emergency_contact || '' %>" />
+        <p class="hint">Provide a contact number that can be reached during emergencies.</p>
+
+        <div class="formrow-actions">
+          <a class="btn secondary" href="/resident/survey/household">← Back</a>
+          <button class="btn" type="submit">Next →</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

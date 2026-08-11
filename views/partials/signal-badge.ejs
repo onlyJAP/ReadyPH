@@ -1,0 +1,14 @@
+<%
+// expects: score (0-100), level ({signal,label,color})
+%>
+<div class="signal-badge">
+  <div class="signal-steps">
+    <% for (let i = 1; i <= 4; i++) { %>
+      <div class="step <%= level.signal >= i ? ('on' + i) : '' %>"></div>
+    <% } %>
+  </div>
+  <div>
+    <div class="signal-label" style="color:<%= level.color %>"><%= level.label %></div>
+    <div class="signal-score"><%= score %>/100</div>
+  </div>
+</div>

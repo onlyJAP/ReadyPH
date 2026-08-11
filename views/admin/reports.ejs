@@ -1,0 +1,38 @@
+<%- include('../partials/head', { title: 'Reports' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'reports' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>Reports</h1><div class="topbar-sub">Summaries for planning, monitoring, and decision-making</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="grid-3">
+      <div class="stat-card"><div class="num"><%= summary.totalHouseholds %></div><div class="lbl">Total households</div></div>
+      <div class="stat-card"><div class="num"><%= summary.completionRate %>%</div><div class="lbl">Assessment completion rate</div></div>
+      <div class="stat-card"><div class="num"><%= summary.avgScore %></div><div class="lbl">Average preparedness score</div></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2>Full household preparedness report</h2>
+          <p class="hint">Exports every household's status, score, and preparedness level as a CSV file.</p>
+        </div>
+        <a class="btn" href="/admin/reports/export.csv">Export CSV</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Preparedness level distribution</h2>
+      <table>
+        <thead><tr><th>Level</th><th>Households</th><th>Share</th></tr></thead>
+        <tbody>
+          <% levelBreakdown.forEach(function(lv) { %>
+            <tr><td style="color:<%= lv.color %>; font-weight:600;"><%= lv.label %></td><td class="mono"><%= lv.count %></td><td class="mono"><%= lv.pct %>%</td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

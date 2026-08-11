@@ -1,0 +1,45 @@
+<%- include('../partials/head', { title: 'Register' }) %>
+
+<div class="auth-shell">
+  <div class="auth-brandpanel">
+    <div>
+      <div class="eyebrow">Resident Registration</div>
+      <div class="brandmark">ReadyPH</div>
+      <p class="tagline">Register your household once. Update it anytime. Your DRRMO sees your preparedness status in real time — no paper forms, no re-encoding.</p>
+      <div class="signal-strip">
+        <div class="flag s1"></div><div class="flag s2"></div><div class="flag s3"></div><div class="flag s4"></div>
+      </div>
+    </div>
+    <p class="foot">Republic Act No. 10121 · Philippine Disaster Risk Reduction and Management Act</p>
+  </div>
+
+  <div class="auth-formpanel">
+    <div class="auth-form-box">
+      <h1>Create your account</h1>
+      <p class="sub">For resident representatives registering a household.</p>
+      <%- include('../partials/flash', { messages }) %>
+
+      <form method="POST" action="/register">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" required autofocus />
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+
+        <label for="barangay">Barangay</label>
+        <input type="text" id="barangay" name="barangay" placeholder="e.g., Barangay San Isidro" required />
+
+        <div class="formrow-actions" style="justify-content:flex-end; margin-top:22px;">
+          <button class="btn block" type="submit">Register</button>
+        </div>
+      </form>
+
+      <p class="hint" style="margin-top:18px">Already have an account? <a href="/login" style="color:var(--ink); font-weight:600;">Log in</a></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

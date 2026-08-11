@@ -1,0 +1,92 @@
+<%- include('../partials/head', { title: household.household_code }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'households' }) %>
+  <main class="app-main">
+    <div class="topbar">
+      <div>
+        <h1 class="mono"><%= household.household_code %></h1>
+        <div class="topbar-sub"><%= household.barangay %> · <%= household.head_of_household %></div>
+      </div>
+      <a class="btn secondary" href="/admin/households">← Back to households</a>
+    </div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h2>Household Information</h2>
+        <table>
+          <tbody>
+            <tr><td class="hint">Address</td><td><%= household.address %></td></tr>
+            <tr><td class="hint">Barangay</td><td><%= household.barangay %></td></tr>
+            <tr><td class="hint">Family members</td><td class="mono"><%= household.num_members %></td></tr>
+            <tr><td class="hint">Contact number</td><td class="mono"><%= household.contact_number %></td></tr>
+            <tr><td class="hint">Vulnerable members</td><td><%= household.vulnerable_members || '—' %></td></tr>
+            <tr><td class="hint">Last updated</td><td><%= household.updated_at %></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Preparedness Status</h2>
+        <%- include('../partials/signal-badge', { score: assessment.score, level }) %>
+        <p class="hint" style="margin-top:14px">Status: <span class="badge <%= assessment.status %>"><%= assessment.status.replace('_',' ') %></span></p>
+        <p class="hint">Submitted: <%= assessment.submitted_at || 'Not yet submitted' %></p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px; align-items:start;">
+      <div class="card">
+        <h2>Emergency Plan</h2>
+        <table>
+          <tbody>
+            <tr><td class="hint">Has emergency plan</td><td><%= assessment.has_emergency_plan || '—' %></td></tr>
+            <tr><td class="hint">Evacuation location</td><td><%= assessment.evacuation_location || '—' %></td></tr>
+            <tr><td class="hint">Family meeting place</td><td><%= assessment.meeting_place || '—' %></td></tr>
+            <tr><td class="hint">Emergency contact</td><td class="mono"><%= assessment.emergency_contact || '—' %></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Emergency Kit</h2>
+        <div class="checkbox-grid">
+          <% kitItems.forEach(function(item) { %>
+            <label class="item" style="opacity:<%= selectedKit.includes(item) ? '1' : '.45' %>">
+              <input type="checkbox" disabled <%= selectedKit.includes(item) ? 'checked' : '' %> /> <%= item %>
+            </label>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Recommended action steps</h2>
+      <ul class="rec-list">
+        <% recs.forEach(function(r) { %><li><%= r %></li><% }) %>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Update history</h2>
+      <div class="hint" style="margin-bottom:12px;">Every change to this household's info and assessments, most recent first.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>When</th><th>By</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody>
+            <% history.forEach(function(h) { %>
+              <tr>
+                <td class="mono" style="white-space:nowrap;"><%= h.created_at %></td>
+                <td><%= h.actor_name || 'Unknown' %><% if (h.actor_role) { %> <span class="hint">(<%= h.actor_role %>)</span><% } %></td>
+                <td><span class="badge completed"><%= h.action.replace('_',' ') %></span></td>
+                <td><%= h.details %></td>
+              </tr>
+            <% }) %>
+            <% if (!history.length) { %><tr><td colspan="4" class="hint">No recorded changes yet.</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

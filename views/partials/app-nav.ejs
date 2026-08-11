@@ -1,0 +1,27 @@
+<nav class="app-nav">
+  <div class="brandmark">ReadyPH</div>
+
+  <% if (user.role === 'resident') { %>
+    <a class="navlink <%= active === 'dashboard' ? 'active' : '' %>" href="/resident">Dashboard</a>
+    <a class="navlink <%= active === 'survey' ? 'active' : '' %>" href="/resident/survey/household">Household Survey</a>
+    <a class="navlink <%= active === 'recommendations' ? 'active' : '' %>" href="/resident/recommendations">Recommendations</a>
+    <a class="navlink <%= active === 'profile' ? 'active' : '' %>" href="/resident/profile">Profile</a>
+  <% } else { %>
+    <div class="navgroup-label">Monitoring</div>
+    <a class="navlink <%= active === 'dashboard' ? 'active' : '' %>" href="/admin">Dashboard</a>
+    <a class="navlink <%= active === 'households' ? 'active' : '' %>" href="/admin/households">Households</a>
+    <a class="navlink <%= active === 'reports' ? 'active' : '' %>" href="/admin/reports">Reports</a>
+    <% if (user.role === 'admin') { %>
+      <div class="navgroup-label">Administration</div>
+      <a class="navlink <%= active === 'users' ? 'active' : '' %>" href="/admin/users">User Management</a>
+      <a class="navlink <%= active === 'survey' ? 'active' : '' %>" href="/admin/survey">Survey Builder</a>
+    <% } %>
+  <% } %>
+
+  <div class="nav-spacer"></div>
+  <div class="nav-user">
+    Signed in as<br/>
+    <strong style="color:#fff"><%= user.full_name %></strong> · <%= user.role %>
+    <div style="margin-top:10px"><a class="navlink" style="padding:6px 0" href="/logout">Log out →</a></div>
+  </div>
+</nav>

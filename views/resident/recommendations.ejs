@@ -1,0 +1,21 @@
+<%- include('../partials/head', { title: 'Recommendations' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'recommendations' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>Recommendations</h1><div class="topbar-sub">Personalized next steps based on your latest assessment</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="card">
+      <%- include('../partials/signal-badge', { score: assessment.score, level }) %>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Action steps</h2>
+      <ul class="rec-list">
+        <% recs.forEach(function(r) { %><li><%= r %></li><% }) %>
+      </ul>
+    </div>
+  </main>
+</div>
+</body>
+</html>

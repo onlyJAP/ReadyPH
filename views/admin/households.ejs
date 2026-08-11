@@ -1,0 +1,59 @@
+<%- include('../partials/head', { title: 'Households' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'households' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>Households</h1><div class="topbar-sub">Search and filter preparedness records</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <form method="GET" action="/admin/households" class="filters">
+      <input type="text" name="q" placeholder="Search household, head, or address" value="<%= query.q || '' %>" />
+      <select name="barangay">
+        <option value="">All barangays</option>
+        <% barangays.forEach(function(b) { %>
+          <option value="<%= b %>" <%= query.barangay === b ? 'selected' : '' %>><%= b %></option>
+        <% }) %>
+      </select>
+      <select name="status">
+        <option value="">All statuses</option>
+        <option value="not_started" <%= query.status === 'not_started' ? 'selected' : '' %>>Not started</option>
+        <option value="in_progress" <%= query.status === 'in_progress' ? 'selected' : '' %>>In progress</option>
+        <option value="completed" <%= query.status === 'completed' ? 'selected' : '' %>>Completed</option>
+      </select>
+      <select name="level">
+        <option value="">All preparedness levels</option>
+        <option value="low" <%= query.level === 'low' ? 'selected' : '' %>>Low (0–40)</option>
+        <option value="fair" <%= query.level === 'fair' ? 'selected' : '' %>>Fair (41–60)</option>
+        <option value="good" <%= query.level === 'good' ? 'selected' : '' %>>Good (61–80)</option>
+        <option value="high" <%= query.level === 'high' ? 'selected' : '' %>>High (81–100)</option>
+      </select>
+      <button class="btn secondary small" type="submit">Filter</button>
+      <a class="btn secondary small" href="/admin/households">Reset</a>
+    </form>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Household</th><th>Head</th><th>Barangay</th><th>Members</th><th>Status</th><th>Preparedness</th><th></th></tr></thead>
+          <tbody>
+            <% households.forEach(function(h) { %>
+              <tr>
+                <td class="mono"><%= h.household_code %></td>
+                <td><%= h.head_of_household %></td>
+                <td><%= h.barangay %></td>
+                <td class="mono"><%= h.num_members %></td>
+                <td><span class="badge <%= h.status %>"><%= h.status.replace('_',' ') %></span></td>
+                <td><span style="color:<%= h.levelColor %>; font-weight:600;"><%= h.score %></span></td>
+                <td><a href="/admin/households/<%= h.id %>" class="btn small secondary">View</a></td>
+              </tr>
+            <% }) %>
+            <% if (!households.length) { %>
+              <tr><td colspan="7"><div class="empty-state"><div class="big">No households match your filters</div>Try adjusting your search or filters.</div></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

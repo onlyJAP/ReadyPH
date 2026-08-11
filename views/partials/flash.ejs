@@ -1,0 +1,8 @@
+<% if (typeof messages !== 'undefined') { %>
+  <% (messages.error || []).forEach(function(m) { %>
+    <div class="flash error"><%= m %></div>
+  <% }) %>
+  <% (messages.success || []).forEach(function(m) { %>
+    <div class="flash success"><%= m %></div>
+  <% }) %>
+<% } %>

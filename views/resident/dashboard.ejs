@@ -1,0 +1,49 @@
+<%- include('../partials/head', { title: 'Household Dashboard' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'dashboard' }) %>
+  <main class="app-main">
+    <div class="topbar">
+      <div>
+        <h1>Welcome, <%= user.full_name.split(' ')[0] %></h1>
+        <div class="topbar-sub"><%= household.barangay %> · Household <span class="mono"><%= household.household_code %></span></div>
+      </div>
+      <a href="/resident/survey/household" class="btn">Start / Continue Survey</a>
+    </div>
+
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="card">
+      <h2>Preparedness status</h2>
+      <%- include('../partials/signal-badge', { score: assessment.score, level }) %>
+      <p class="hint" style="margin-top:14px">Survey status: <span class="badge <%= assessment.status %>"><%= assessment.status.replace('_',' ') %></span></p>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <a class="action-tile" href="/resident/survey/household">
+        <div><div class="t-title">Start Survey</div><div class="t-desc">Begin or continue your household assessment.</div></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="action-tile" href="/resident/survey/plan">
+        <div><div class="t-title">Emergency Plan</div><div class="t-desc">Review your household emergency plan.</div></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="action-tile" href="/resident/survey/kit">
+        <div><div class="t-title">Emergency Kit</div><div class="t-desc">Check items for your emergency kit.</div></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="action-tile" href="/resident/profile">
+        <div><div class="t-title">Profile</div><div class="t-desc">View and update your household information.</div></div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="helper-box">
+        <span>💡</span>
+        <div><strong>Why take the survey?</strong> Your answers help you and your community stay prepared and resilient in times of disaster.</div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

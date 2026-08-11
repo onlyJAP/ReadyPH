@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title: 'Log In' }) %>
+
+<div class="auth-shell">
+  <div class="auth-brandpanel">
+    <div>
+      <div class="eyebrow">Local DRRMO · Household Monitoring</div>
+      <div class="brandmark">ReadyPH</div>
+      <p class="tagline">A shared record of who's ready before the signal ever goes up — digital household preparedness assessment for barangays and their DRRMOs.</p>
+      <div class="signal-strip">
+        <div class="flag s1"></div><div class="flag s2"></div><div class="flag s3"></div><div class="flag s4"></div>
+      </div>
+    </div>
+    <div>
+      <div class="stat-row">
+        <div><div class="n">232</div><div class="l">disasters recorded<br/>nationwide, 2022</div></div>
+        <div><div class="n">275,410</div><div class="l">houses damaged<br/>by disasters, 2022</div></div>
+      </div>
+      <p class="foot" style="margin-top:36px">Source: Philippine Statistics Authority, 2023</p>
+    </div>
+  </div>
+
+  <div class="auth-formpanel">
+    <div class="auth-form-box">
+      <h1>Log in</h1>
+      <p class="sub">Access your household record or your DRRMO dashboard.</p>
+      <%- include('../partials/flash', { messages }) %>
+
+      <form method="POST" action="/login">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+
+        <div class="formrow-actions" style="justify-content:flex-end; margin-top:22px;">
+          <button class="btn block" type="submit">Log in</button>
+        </div>
+      </form>
+
+      <p class="hint" style="margin-top:18px">Don't have an account? <a href="/register" style="color:var(--ink); font-weight:600;">Register here</a></p>
+
+      <div class="helper-box" style="margin-top:26px">
+        <span>ℹ️</span>
+        <div>
+          Demo accounts — resident: <strong>resident1 / resident123</strong>,
+          staff: <strong>staff1 / staff123</strong>, admin: <strong>admin / admin123</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

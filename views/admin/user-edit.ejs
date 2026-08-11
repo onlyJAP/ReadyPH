@@ -1,0 +1,52 @@
+<%- include('../partials/head', { title: 'Edit Account' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'users' }) %>
+  <main class="app-main">
+    <div class="topbar">
+      <div>
+        <h1>Edit Account</h1>
+        <div class="topbar-sub"><%= editUser.full_name %> · <span class="mono"><%= editUser.username %></span></div>
+      </div>
+      <a class="btn secondary" href="/admin/users">← Back to accounts</a>
+    </div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="card" style="max-width:420px;">
+      <h2>Account details</h2>
+      <form method="POST" action="/admin/users/<%= editUser.id %>/edit">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" value="<%= editUser.full_name %>" required autofocus />
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="<%= editUser.username %>" required />
+
+        <label for="password">New password</label>
+        <input type="password" id="password" name="password" minlength="6" placeholder="Leave blank to keep current password" />
+        <div class="hint">Only fill this in if you want to reset the password.</div>
+
+        <% if (editUser.role === 'resident') { %>
+          <label>Role</label>
+          <input type="text" value="Resident" disabled />
+          <div class="hint">Resident accounts keep the resident role.</div>
+        <% } else { %>
+          <label for="role">Role</label>
+          <select id="role" name="role" <%= editUser.id === user.id ? 'disabled' : '' %>>
+            <option value="staff" <%= editUser.role === 'staff' ? 'selected' : '' %>>DRRMO Staff</option>
+            <option value="admin" <%= editUser.role === 'admin' ? 'selected' : '' %>>DRRMO Administrator</option>
+          </select>
+          <% if (editUser.id === user.id) { %>
+            <div class="hint">You can't change your own role.</div>
+            <input type="hidden" name="role" value="<%= editUser.role %>" />
+          <% } %>
+        <% } %>
+
+        <div class="formrow-actions">
+          <span></span>
+          <button class="btn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

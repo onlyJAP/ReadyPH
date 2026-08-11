@@ -1,0 +1,37 @@
+<%- include('../partials/head', { title: 'Emergency Kit' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'survey' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>Household Assessment</h1><div class="topbar-sub">Step 3 of 3 — Emergency Kit</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="card" style="max-width:560px">
+      <h2>Emergency Kit Checklist</h2>
+      <p class="hint" style="margin-top:-6px; margin-bottom: 14px;">Which of the following items does your household have? (Check all that apply)</p>
+      <form method="POST" action="/resident/survey/kit">
+        <div class="checkbox-grid">
+          <% kitItems.forEach(function(item) { %>
+            <label class="item">
+              <input type="checkbox" name="kit_items" value="<%= item %>" <%= selectedKit.includes(item) ? 'checked' : '' %> />
+              <%= item %>
+            </label>
+          <% }) %>
+        </div>
+
+        <div class="formrow-actions">
+          <a class="btn secondary" href="/resident/survey/plan">← Back</a>
+          <button class="btn" type="submit">Submit Assessment</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" style="margin-top:18px; max-width:560px">
+      <div class="helper-box">
+        <span>🎒</span>
+        <div><strong>Purpose:</strong> This page checks what emergency supplies the household already has, and contributes to your overall preparedness score.</div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

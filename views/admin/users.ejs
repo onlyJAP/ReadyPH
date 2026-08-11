@@ -1,0 +1,65 @@
+<%- include('../partials/head', { title: 'User Management' }) %>
+<div class="app-shell">
+  <%- include('../partials/app-nav', { user, active: 'users' }) %>
+  <main class="app-main">
+    <div class="topbar"><div><h1>User Management</h1><div class="topbar-sub">Manage DRRMO staff and administrator accounts</div></div></div>
+    <%- include('../partials/flash', { messages }) %>
+
+    <div class="grid-2" style="align-items:start;">
+      <div class="card">
+        <h2>Accounts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead>
+            <tbody>
+              <% users.forEach(function(u) { %>
+                <tr>
+                  <td><%= u.full_name %></td>
+                  <td class="mono"><%= u.username %></td>
+                  <td><span class="badge <%= u.role === 'resident' ? 'not_started' : 'completed' %>"><%= u.role %></span></td>
+                  <td>
+                    <div style="display:flex; gap:8px;">
+                      <a class="btn small secondary" href="/admin/users/<%= u.id %>/edit">Edit</a>
+                      <% if (u.id !== user.id) { %>
+                        <form method="POST" action="/admin/users/<%= u.id %>/delete" onsubmit="return confirm('Remove this account?');">
+                          <button class="btn small danger" type="submit">Remove</button>
+                        </form>
+                      <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Add staff or admin account</h2>
+        <form method="POST" action="/admin/users">
+          <label for="full_name">Full name</label>
+          <input type="text" id="full_name" name="full_name" required />
+
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Temporary password</label>
+          <input type="password" id="password" name="password" minlength="6" required />
+
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option value="staff">DRRMO Staff</option>
+            <option value="admin">DRRMO Administrator</option>
+          </select>
+
+          <div class="formrow-actions">
+            <span></span>
+            <button class="btn" type="submit">Create account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
